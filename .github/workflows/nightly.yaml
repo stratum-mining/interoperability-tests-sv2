@@ -1,0 +1,41 @@
+name: Nightly interoperability
+
+on:
+  schedule:
+    - cron: "0 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  remote-targets:
+    name: Remote targets
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check required secrets
+        env:
+          BRAIINS_USER_IDENTITY: ${{ secrets.BRAIINS_USER_IDENTITY }}
+          DMND_USER_IDENTITY: ${{ secrets.DMND_USER_IDENTITY }}
+        run: |
+          test -n "$BRAIINS_USER_IDENTITY"
+          test -n "$DMND_USER_IDENTITY"
+
+      - name: Install capnp dependencies
+        run: sudo apt-get install -y capnproto libcapnp-dev
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@1.88
+
+      - name: Build CLI
+        run: cargo build --locked --bin sv2-compliance
+
+      - name: Run compliance suite
+        env:
+          BRAIINS_USER_IDENTITY: ${{ secrets.BRAIINS_USER_IDENTITY }}
+          DMND_USER_IDENTITY: ${{ secrets.DMND_USER_IDENTITY }}
+        run: ./target/debug/sv2-compliance --config ci.targets.toml
