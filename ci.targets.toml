@@ -1,0 +1,49 @@
+# Targets for the scheduled `sv2-compliance` run.
+#
+# Braiins and DMND identities come from repository secrets supplied by the
+# workflow. Every other target accepts a BTC payout address as `user_identity`.
+# No current scenario submits shares, so those addresses only identify a worker
+# and cannot receive a block.
+#
+# Addresses are hostnames where one is published. SRI Community Pool has no DNS
+# name, so it stays pinned to its IP.
+
+[[site]]
+name = "Braiins Pool"
+mining_server_address = "stratum.braiins.com:3333"
+user_identity = "${BRAIINS_USER_IDENTITY}"
+
+[[site]]
+name = "SRI Community Pool"
+mining_server_address = "75.119.150.111:3333"
+user_identity = "sri/solo/bc1qxyeh39c8n7fv0kq80qrdk7rccnvttmczj4spg5jzg2dq3sydwahs7ema5e"
+
+[[site]]
+name = "Blitzpool"
+mining_server_address = "blitzpool.yourdevice.ch:3333"
+user_identity = "bc1qxyeh39c8n7fv0kq80qrdk7rccnvttmczj4spg5jzg2dq3sydwahs7ema5e"
+
+[[site]]
+name = "CKPool"
+mining_server_address = "stratum.ckpool.org:3336"
+user_identity = "bc1qxyeh39c8n7fv0kq80qrdk7rccnvttmczj4spg5jzg2dq3sydwahs7ema5e"
+
+[[site]]
+name = "NexusPool"
+mining_server_address = "solo.nexuspool.io:3350"
+user_identity = "bc1qxyeh39c8n7fv0kq80qrdk7rccnvttmczj4spg5jzg2dq3sydwahs7ema5e"
+
+[[site]]
+name = "Public Pool"
+mining_server_address = "public-pool.io:23330"
+user_identity = "bc1qxyeh39c8n7fv0kq80qrdk7rccnvttmczj4spg5jzg2dq3sydwahs7ema5e"
+
+[[site]]
+name = "PyBLØCK"
+mining_server_address = "pool.pyblock.xyz:5555"
+user_identity = "bc1qxyeh39c8n7fv0kq80qrdk7rccnvttmczj4spg5jzg2dq3sydwahs7ema5e.ci"
+
+[[site]]
+name = "DMND"
+mining_server_address = "mining.dmnd.work:20000"
+user_identity = "${DMND_USER_IDENTITY}"
