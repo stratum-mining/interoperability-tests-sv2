@@ -11,8 +11,8 @@ license = "MIT OR Apache-2.0"
 keywords = ["stratum", "mining", "bitcoin", "protocol", "sv2", "interoperability"]
 
 [dependencies]
-integration_tests_sv2 = { git = "https://github.com/stratum-mining/sv2-apps", branch = "main" }
-stratum-apps = { git = "https://github.com/stratum-mining/sv2-apps", branch = "main", default-features = false, features = ["core", "network"] }
+integration_tests_sv2 = { version = "0.8.0" }
+stratum-apps = { version = "0.10.0", default-features = false, features = ["core", "network"] }
 tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "net"] }
 clap = { version = "4", features = ["derive"] }
 colored = "2"
